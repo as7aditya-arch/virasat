@@ -1,0 +1,21 @@
+// neck: [u from left, v from top, necklace width as fraction of painting width]
+export const ERAS = [
+  { img: 'jahangir', aspect: 1196 / 1600, neck: [0.56, 0.69, 0.42], year: '1620', place: 'Agra', ruler: 'Jahangir', title: 'Mughal Emperor',
+    text: 'The legend begins in the imperial karkhanas, where gem-cutters from Golconda worked beside goldsmiths from Lahore.' },
+  { img: 'louis14', aspect: 1126 / 1600, neck: [0.44, 0.335, 0.12], year: '1701', place: 'Versailles', ruler: 'Louis XIV', title: 'King of France',
+    text: 'Carried west as a diplomatic gift, it reached the Sun King’s jewellers, who learned from it how to cut a stone for brilliance.' },
+  { img: 'jaisingh', aspect: 1117 / 1600, neck: [0.455, 0.405, 0.075], year: '1727', place: 'Jaipur', ruler: 'Sawai Jai Singh II', title: 'Founder of the Pink City',
+    text: 'It came home to the maharaja who built Jaipur, and was reset in kundan gold, soft enough to hold a stone without a claw.' },
+  { img: 'marieantoinette', aspect: 1318 / 1600, neck: [0.525, 0.425, 0.17], year: '1783', place: 'Versailles', ruler: 'Marie Antoinette', title: 'Queen of France',
+    text: 'A queen who loved pearls added the double strand. In the Revolution it was lost, and found again.' },
+  { img: 'josephine', aspect: 1200 / 1600, neck: [0.465, 0.385, 0.2], year: '1804', place: 'Paris', ruler: 'Joséphine', title: 'Empress of the French',
+    text: 'For the coronation, the Empire style made it lighter. The heavy collets gave way to open claws.' },
+  { img: 'eugenie', aspect: 1175 / 1600, neck: [0.52, 0.6, 0.27], year: '1865', place: 'Paris', ruler: 'Eugénie', title: 'Empress of the French',
+    text: 'The Second Empire danced by gaslight and wanted sparkle, so the halo of diamonds was born.' },
+  { img: 'duleep', aspect: 1046 / 1600, neck: [0.475, 0.345, 0.2], year: '1875', place: 'London', ruler: 'Duleep Singh', title: 'Maharaja of the Sikh Empire',
+    text: 'In exile it was a memory of Punjab, worn at state functions across Victoria’s England.' },
+  { img: 'alexandra', aspect: 1143 / 1600, neck: [0.49, 0.565, 0.28], year: '1888', place: 'London', ruler: 'Alexandra', title: 'Princess of Wales',
+    text: 'She made the jewelled collar the fashion of an age, and wore it high on the throat.' },
+  { img: 'patiala', aspect: 1368 / 1600, neck: [0.52, 0.535, 0.31], year: '1911', place: 'Patiala', ruler: 'Bhupinder Singh', title: 'Maharaja of Patiala',
+    text: 'The last great maharaja to wear it, in the decade when India’s princes commissioned the boldest jewels in the world.' },
+];

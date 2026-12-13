@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Virāsat — Maison de Haute Joaillerie</title>
+  <meta name="description" content="Virāsat. The old, presented new. Historic jewellery recreated: Mughal, Rajput, French and Italian, by appointment only." />
+  <link rel="icon" href="/img/brand/mark.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body class="is-gated">
+
+  <!-- ================= THE GATE ================= -->
+  <div id="gate" aria-label="Entrance">
+    <canvas id="gate-canvas"></canvas>
+    <div class="gate-ui">
+      <div class="gate-top">
+        <img class="gate-mark" src="/img/brand/mark.svg" alt="" />
+        <p class="eyebrow">Maison de Haute Joaillerie</p>
+      </div>
+      <div class="gate-bottom">
+        <h1 class="gate-title">VIRĀSAT</h1>
+        <p class="gate-line">Strictly by appointment</p>
+        <button class="gate-enter" id="gate-enter"><span>Knock to enter</span></button>
+        <p class="gate-hint">or click the brass knockers</p>
+      </div>
+      <div class="gate-corner">
+        <button id="sound-toggle" class="sound-toggle" aria-pressed="true"><i></i><i></i><i></i><i></i><span>Sound</span></button>
+        <button id="gate-skip" class="gate-skip">Skip</button>
+      </div>
+      <div class="gate-loading" id="gate-loading"><span>Preparing the palace</span><b><i id="load-bar"></i></b></div>
+    </div>
+  </div>
+  <div id="veil"></div>
+
+  <!-- ================= WORLD (3D) ================= -->
+  <canvas id="world"></canvas>
+  <div id="tooltip" class="tooltip"></div>
+  <div id="cursor"><i class="dot"></i><i class="ring"></i><span class="label"></span></div>
+
+  <!-- ================= NAV ================= -->
+  <header class="nav" id="nav">
+    <a href="#hero" class="nav-brand" data-link><img src="/img/brand/mark.svg" alt="" /><span>VIRĀSAT</span></a>
+    <nav class="nav-links">
+      <a href="#lineage" data-link>The Lineage</a>
+      <a href="#schools" data-link>The Schools</a>
+      <a href="#atelier" data-link>The Atelier</a>
+      <a href="#collection" data-link>The Collection</a>
+    </nav>
+    <a href="#appointment" class="nav-cta" data-link><span>By appointment</span></a>
+    <button class="nav-burger" id="burger" aria-label="Menu"><i></i><i></i></button>
+  </header>
+  <div class="menu" id="menu">
+    <div class="menu-jali"></div>
+    <nav>
+      <a href="#hero" data-link><em>I</em>The House</a>
+      <a href="#lineage" data-link><em>II</em>The Lineage</a>
+      <a href="#schools" data-link><em>III</em>The Schools</a>
+      <a href="#atelier" data-link><em>IV</em>The Atelier</a>
+      <a href="#sameer" data-link><em>V</em>Sameer</a>
+      <a href="#collection" data-link><em>VI</em>The Collection</a>
+      <a href="#appointment" data-link><em>VII</em>By Appointment</a>
+    </nav>
+  </div>
+
+  <main id="site">
+
+    <!-- HERO -->
+    <section id="hero" class="hero" data-scene="hero">
+      <div class="hero-inner">
+        <p class="eyebrow reveal">Maison de Haute Joaillerie · <span class="legend-tag">Since 1620, as the legend goes</span></p>
+        <h1 class="hero-title"><span class="split">VIRĀSAT</span></h1>
+        <p class="hero-motto reveal"><em>The old, presented new.</em></p>
+        <p class="hero-note reveal">Historic jewellery from the Mughal, Rajput, French and Italian courts, made again by hand.<br />Strictly by appointment.</p>
+      </div>
+      <div class="hero-hint"><span data-touch="Scroll to begin">Move to turn the light · scroll to begin</span><i></i></div>
+      <div class="hero-frame" aria-hidden="true"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i></div>
+    </section>
+
+    <!-- MANIFESTO -->
+    <section id="manifesto" class="manifesto solid">
+      <div class="jali-bg"></div>
+      <div class="manifesto-inner">
+        <p class="eyebrow">I · The House</p>
+        <h2 class="manifesto-lead lines">Who says history<br />cannot be rewritten?</h2>
+        <p class="manifesto-big lines"><em>Or relived.</em></p>
+        <div class="manifesto-cols">
+          <p class="lines">The Taj Mahal was built once. With the right hands, the right stone, the right patience and the right patron, it could be built again.</p>
+          <p class="lines">So could the jewels of the Mughal court, the parures of Versailles, the Deco masterworks of Paris and the goldwork of Florence.</p>
+          <p class="lines">We are the bridge between their world and yours. We do not copy history. We bring it back, and better, because the tools the old masters never had are now in our hands.</p>
+        </div>
+        <div class="ornament-rule"><svg viewBox="0 0 400 24"><path d="M0 12 H170 M230 12 H400" /><path d="M200 2 L212 12 L200 22 L188 12 Z" /><circle cx="178" cy="12" r="2.5" /><circle cx="222" cy="12" r="2.5" /></svg></div>
+        <p class="manifesto-sign">The same things, or almost the same,<br /><em>presented in a way never seen before.</em></p>
+      </div>
+    </section>
+
+    <!-- LINEAGE: 3D gallery + necklace breakdown -->
+    <section id="lineage" class="lineage" data-scene="lineage">
+      <div class="lineage-sticky">
+        <div class="lineage-head">
+          <p class="eyebrow">II · The Lineage</p>
+          <h2>One necklace. Nine courts.<br /><em>Four hundred years.</em></h2>
+          <p class="legend-note">A legend of the house. The portraits are historic; the necklace and its journey are our story.</p>
+        </div>
+        <div class="era" id="era">
+          <div class="era-year" id="era-year"><span>1620</span></div>
+          <div class="era-body">
+            <p class="era-place" id="era-place">Agra</p>
+            <h3 class="era-ruler" id="era-ruler">Jahangir</h3>
+            <p class="era-title" id="era-title">Mughal Emperor</p>
+            <p class="era-text" id="era-text"></p>
+          </div>
+        </div>
+        <div class="timeline-rail" id="rail">
+          <div class="rail-track"><i id="rail-fill"></i></div>
+          <div class="rail-marks" id="rail-marks"></div>
+        </div>
+        <!-- breakdown overlays -->
+        <div class="bd-intro" id="bd-intro">
+          <p class="eyebrow">The necklace, taken apart</p>
+          <h2>To see what time is made of,<br /><em>you have to take it apart.</em></h2>
+        </div>
+        <div class="bd-card" id="bd-card">
+          <p class="bd-index" id="bd-index">01 / 06</p>
+          <h3 id="bd-title"></h3>
+          <p class="bd-sub" id="bd-sub"></p>
+          <p class="bd-body" id="bd-body"></p>
+        </div>
+        <div class="bd-labels" id="bd-labels"></div>
+        <div class="bd-assemble" id="bd-assemble">
+          <p class="eyebrow">And then</p>
+          <h2>Put back together,<br /><em>by hand.</em></h2>
+        </div>
+        <div class="bd-final" id="bd-final">
+          <figure class="craftsman">
+            <div class="arch-frame photo-slot" data-photo="/img/atelier/craftsman-final-stone.jpg" data-label="Photograph: a Virāsat setter placing the final stone"></div>
+            <figcaption>The final stone is always set by hand.</figcaption>
+          </figure>
+          <div class="final-brand">
+            <div class="logo final-logo"><img src="/img/brand/mark.svg" alt="" /><span>VIRĀSAT</span><small>Maison de Haute Joaillerie</small></div>
+            <p><em>The old, presented new.</em></p>
+          </div>
+        </div>
+        <div class="drag-hint" id="drag-hint" data-touch="Tap any stone to name it">Hover any stone to name it</div>
+      </div>
+    </section>
+
+    <!-- SCHOOLS -->
+    <section id="schools" class="schools solid">
+      <div class="section-head">
+        <p class="eyebrow">III · The Schools</p>
+        <h2>Three great traditions.<br /><em>One house.</em></h2>
+        <p class="lede">The old French and Italian ateliers reached perfection by eye, without the instruments we have today. The Mughal karkhanas set stones in gold so pure it needed no claws. We have studied all three from the beginning. Today we can reach the same excellence, without the mistakes the old masters could not avoid.</p>
+      </div>
+      <div class="schools-grid">
+        <article class="school tilt" data-school="india">
+          <div class="school-arch"><svg class="school-ornament" viewBox="0 0 200 260" aria-hidden="true"><use href="#orn-mughal" /></svg></div>
+          <p class="school-num">I</p>
+          <h3>Mughal &amp; Rajput</h3>
+          <p class="school-place">Agra · Jaipur · Lahore</p>
+          <p>Kundan, polki and meenakari. Twenty-four karat gold worked soft enough to hold a stone without a single claw, with enamel gardens hidden on the reverse for the wearer alone.</p>
+          <ul><li>Kundan setting</li><li>Meenakari enamel</li><li>Golconda diamonds</li></ul>
+        </article>
+        <article class="school tilt" data-school="france">
+          <div class="school-arch"><svg class="school-ornament" viewBox="0 0 200 260" aria-hidden="true"><use href="#orn-deco" /></svg></div>
+          <p class="school-num">II</p>
+          <h3>Parisian</h3>
+          <p class="school-place">Place Vendôme · 1700–1935</p>
+          <p>From the garland style of the Belle Époque to the hard geometry of Art Deco: platinum like lace, calibré-cut sapphires and emeralds, and stones that seem to float.</p>
+          <ul><li>Garland style</li><li>Art Deco geometry</li><li>Millegrain platinum</li></ul>
+        </article>
+        <article class="school tilt" data-school="italy">
+          <div class="school-arch"><svg class="school-ornament" viewBox="0 0 200 260" aria-hidden="true"><use href="#orn-florence" /></svg></div>
+          <p class="school-num">III</p>
+          <h3>Florentine</h3>
+          <p class="school-place">Ponte Vecchio · Rome</p>
+          <p>Renaissance goldsmithing: granulation finer than sand, bulino engraving that turns gold to silk, and the micromosaics carried home from Rome on the Grand Tour.</p>
+          <ul><li>Granulation</li><li>Bulino engraving</li><li>Micromosaic</li></ul>
+        </article>
+      </div>
+      <div class="then-now">
+        <div class="tn-col"><p class="tn-k">Then</p><p>Stones cut by eye on a hand-turned wheel. Claws filed by candlelight. A crack in a collet was discovered by the wearer, a century later.</p></div>
+        <div class="tn-mid"><span>→</span></div>
+        <div class="tn-col"><p class="tn-k">Now</p><p>The same hands, the same patience, checked under 40× magnification, measured to a hundredth of a millimetre, and modelled before a single gram of gold is cut.</p></div>
+      </div>
+    </section>
+
+    <!-- ATELIER -->
+    <section id="atelier" class="atelier solid">
+      <div class="section-head">
+        <p class="eyebrow">IV · The Atelier</p>
+        <h2>Nothing leaves the bench<br /><em>until it is right.</em></h2>
+        <p class="lede">Every collet is raised by hand. Every bead of millegrain is drawn one at a time. Every hinge is filed, fitted, taken apart and fitted again. This is where the work is done.</p>
+      </div>
+      <div class="atelier-rail" id="atelier-rail">
+        <div class="atelier-track" id="atelier-track">
+          <figure class="ph ph-tall"><div class="photo-slot jharokha" data-photo="/img/atelier/workshop-floor.jpg" data-label="Photograph: the workshop floor"></div><figcaption><b>01</b> The workshop floor</figcaption></figure>
+          <figure class="ph"><div class="photo-slot" data-photo="/img/atelier/sketch-to-wax.jpg" data-label="Photograph: sketch to wax"></div><figcaption><b>02</b> From sketch to wax</figcaption></figure>
+          <figure class="ph ph-tall"><div class="photo-slot jharokha" data-photo="/img/atelier/setting-under-loupe.jpg" data-label="Photograph: setting under the loupe"></div><figcaption><b>03</b> Setting under the loupe</figcaption></figure>
+          <figure class="ph"><div class="photo-slot" data-photo="/img/atelier/hand-raised-collets.jpg" data-label="Photograph: hand-raised collets"></div><figcaption><b>04</b> Hand-raised collets</figcaption></figure>
+          <figure class="ph ph-tall"><div class="photo-slot jharokha" data-photo="/img/atelier/polishing.jpg" data-label="Photograph: polishing"></div><figcaption><b>05</b> The last polish</figcaption></figure>
+          <figure class="ph"><div class="photo-slot" data-photo="/img/atelier/final-inspection.jpg" data-label="Photograph: final inspection"></div><figcaption><b>06</b> Final inspection</figcaption></figure>
+          <figure class="ph ph-tall"><div class="photo-slot jharokha" data-photo="/img/atelier/hands-detail.jpg" data-label="Photograph: hands at work, close up"></div><figcaption><b>07</b> The hands</figcaption></figure>
+        </div>
+      </div>
+      <p class="rail-hint">Drag to walk the workshop</p>
+      <div class="stats">
+        <div class="stat"><p class="stat-n" data-count="1200">0</p><p class="stat-k">hours in a single high-jewellery piece</p></div>
+        <div class="stat"><p class="stat-n" data-count="0.01" data-dec="2">0</p><p class="stat-k">millimetre tolerance on every hinge</p></div>
+        <div class="stat"><p class="stat-n" data-count="40" data-suffix="×">0</p><p class="stat-k">magnification for every stone we set</p></div>
+        <div class="stat"><p class="stat-n" data-count="1">0</p><p class="stat-k">pair of hands finishes every piece</p></div>
+      </div>
+    </section>
+
+    <!-- SAMEER -->
+    <section id="sameer" class="sameer solid">
+      <div class="sameer-grid">
+        <div class="sameer-portrait">
+          <div class="arch-frame photo-slot" data-photo="/img/team/sameer.jpg" data-label="Photograph: Sameer"></div>
+          <div class="sameer-plaque"><span>Sameer</span><em>Founder &amp; Master Jeweller</em></div>
+        </div>
+        <div class="sameer-text">
+          <p class="eyebrow">V · The Hands</p>
+          <h2>Sameer</h2>
+          <blockquote class="lines">“I don’t make copies of history. I make the piece the old masters would have made, if they had our tools.”</blockquote>
+          <p>Sameer has spent his life between the museum case and the workbench: studying how a Mughal collet was raised, how a Parisian claw was filed and why an old hinge failed. Then he makes it again, by hand, with every one of those mistakes left behind.</p>
+          <p>He meets every client himself. That is why we work by appointment only.</p>
+        </div>
+      </div>
+      <div class="team">
+        <p class="eyebrow center">The craftsmen</p>
+        <div class="team-grid">
+          <figure><div class="photo-slot round-arch" data-photo="/img/team/craftsman-1.jpg" data-label="Photograph: craftsman"></div><figcaption>Master Setter</figcaption></figure>
+          <figure><div class="photo-slot round-arch" data-photo="/img/team/craftsman-2.jpg" data-label="Photograph: craftsman"></div><figcaption>Goldsmith</figcaption></figure>
+          <figure><div class="photo-slot round-arch" data-photo="/img/team/craftsman-3.jpg" data-label="Photograph: craftsman"></div><figcaption>Enameller</figcaption></figure>
+          <figure><div class="photo-slot round-arch" data-photo="/img/team/craftsman-4.jpg" data-label="Photograph: craftsman"></div><figcaption>Polisher</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- COLLECTION -->
+    <section id="collection" class="collection" data-scene="salon">
+      <div class="collection-sticky">
+        <div class="col-head">
+          <p class="eyebrow">VI · The Collection</p>
+          <h2>Four pieces.<br /><em>No catalogue.</em></h2>
+        </div>
+        <ol class="col-list" id="col-list"></ol>
+        <div class="col-detail" id="col-detail">
+          <p class="col-period" id="col-period"></p>
+          <h3 id="col-name"></h3>
+          <p id="col-desc"></p>
+          <dl id="col-spec"></dl>
+        </div>
+        <div class="col-tools">
+          <div class="seg" id="metal-seg">
+            <button data-metal="gold22" class="on">22k Gold</button>
+            <button data-metal="platinum">Platinum</button>
+            <button data-metal="rose">Rose Gold</button>
+          </div>
+          <div class="seg" id="light-seg">
+            <button data-light="day" class="on">Daylight</button>
+            <button data-light="candle">Candlelight</button>
+          </div>
+          <button class="loupe-btn" id="loupe-btn"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5" /><path d="M15 15 L21 21" /></svg>Loupe</button>
+        </div>
+        <p class="col-hint">Drag to turn the piece · press L for the loupe</p>
+      </div>
+    </section>
+
+    <!-- APPOINTMENT -->
+    <section id="appointment" class="appointment solid">
+      <div class="jali-bg"></div>
+      <div class="appt-inner">
+        <p class="eyebrow">VII · By Appointment</p>
+        <h2>By appointment only.</h2>
+        <p class="appt-firm">We meet a small number of clients each year, in person, and only those who are serious about commissioning a piece. If that is you, write to us.</p>
+        <form class="letter" id="appt-form" novalidate>
+          <div class="letter-head">
+            <img src="/img/brand/mark.svg" alt="" />
+            <p>A request for an audience</p>
+          </div>
+          <div class="row">
+            <label><span>Full name</span><input name="name" required autocomplete="name" /></label>
+            <label><span>City &amp; country</span><input name="city" required autocomplete="address-level2" /></label>
+          </div>
+          <div class="row">
+            <label><span>Email</span><input name="email" type="email" required autocomplete="email" /></label>
+            <label><span>Telephone / WhatsApp</span><input name="phone" type="tel" autocomplete="tel" /></label>
+          </div>
+          <div class="row">
+            <label><span>The era that calls to you</span>
+              <select name="era" required>
+                <option value="" disabled selected>Choose</option>
+                <option>Mughal (1526–1760)</option>
+                <option>Rajput &amp; Jaipur courts</option>
+                <option>Georgian &amp; Versailles</option>
+                <option>Napoleonic &amp; Empire</option>
+                <option>Victorian &amp; Belle Époque</option>
+                <option>Art Deco (1920–1935)</option>
+                <option>Florentine Renaissance</option>
+                <option>Something never made before</option>
+              </select>
+            </label>
+            <label><span>Intended commission</span>
+              <select name="budget" required>
+                <option value="" disabled selected>Choose</option>
+                <option>₹25 lakh – ₹1 crore</option>
+                <option>₹1 crore – ₹5 crore</option>
+                <option>Above ₹5 crore</option>
+                <option>Prefer to discuss in person</option>
+              </select>
+            </label>
+          </div>
+          <label class="full"><span>What would you like us to bring back?</span><textarea name="brief" rows="4" required placeholder="A necklace from a portrait, a lost heirloom, a jewel you have only read about…"></textarea></label>
+          <div class="row">
+            <label><span>Preferred month to meet</span><input name="month" type="month" /></label>
+            <label><span>Introduced by</span><input name="ref" placeholder="Name of the person who referred you (if any)" /></label>
+          </div>
+          <label class="check"><input type="checkbox" name="patience" required /><i></i><span>I understand that a commission takes time, often six to eighteen months, and that the house accepts only a few each year.</span></label>
+          <button type="submit" class="seal-btn"><span>Request an audience</span></button>
+          <div class="seal" id="seal" aria-hidden="true"><img src="/img/brand/seal.svg" alt="" /></div>
+          <p class="form-msg" id="form-msg"></p>
+        </form>
+      </div>
+    </section>
+
+    <footer class="footer solid">
+      <div class="logo footer-logo"><img src="/img/brand/mark.svg" alt="" /><span>VIRĀSAT</span><small>Maison de Haute Joaillerie</small></div>
+      <p class="footer-motto"><em>The old, presented new.</em></p>
+      <p class="footer-small">Private atelier, India · Visits strictly by appointment</p>
+      <p class="credits">Historic portraits are public-domain works reproduced from Wikimedia Commons: Jahangir (Abu’l Hasan, c. 1617); Louis XIV (Hyacinthe Rigaud, 1701); Sawai Jai Singh II (Jaipur school, c. 1725); Marie Antoinette (Élisabeth Vigée Le Brun, 1783); Empress Joséphine (François Gérard, c. 1807); Empress Eugénie (photograph, c. 1860s); Maharaja Duleep Singh (c. 1875); Alexandra, Princess of Wales (c. 1880s); Maharaja Bhupinder Singh of Patiala (c. 1911). The jewels shown on this site are real-time renderings.</p>
+      <p class="footer-small">© <span id="yr"></span> Virāsat</p>
+    </footer>
+  </main>
+
+  <!-- shared SVG defs: ornaments + arch clip paths -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs id="svg-defs">
+      <symbol id="orn-mughal" viewBox="0 0 200 260">
+        <path d="M100 18 C 70 40, 40 70, 40 120 L40 240 L160 240 L160 120 C160 70 130 40 100 18 Z" fill="none" stroke="currentColor" stroke-width="1.2" />
+        <path d="M100 40 C 78 58, 56 84, 56 124 L56 228 L144 228 L144 124 C144 84 122 58 100 40 Z" fill="none" stroke="currentColor" stroke-width=".6" />
+        <g fill="none" stroke="currentColor" stroke-width=".8">
+          <path d="M100 150 C 85 135, 85 115, 100 100 C 115 115, 115 135, 100 150 Z" />
+          <path d="M100 150 C 80 150, 70 135, 72 118 C 88 120, 98 132, 100 150 Z" />
+          <path d="M100 150 C 120 150, 130 135, 128 118 C 112 120, 102 132, 100 150 Z" />
+          <path d="M100 150 L100 205 M100 175 C 90 170, 82 172, 76 180 M100 185 C 110 180, 118 182, 124 190" />
+          <circle cx="100" cy="88" r="3" />
+        </g>
+      </symbol>
+      <symbol id="orn-deco" viewBox="0 0 200 260">
+        <g fill="none" stroke="currentColor" stroke-width="1">
+          <path d="M40 240 L40 110 L100 30 L160 110 L160 240 Z" />
+          <path d="M56 240 L56 118 L100 58 L144 118 L144 240" stroke-width=".6" />
+          <path d="M100 200 L100 90" />
+          <path d="M100 200 L66 120 M100 200 L134 120 M100 200 L82 105 M100 200 L118 105" stroke-width=".6" />
+          <path d="M70 200 A30 30 0 0 1 130 200" />
+          <path d="M80 200 A20 20 0 0 1 120 200" />
+          <rect x="94" y="206" width="12" height="18" />
+        </g>
+      </symbol>
+      <symbol id="orn-florence" viewBox="0 0 200 260">
+        <g fill="none" stroke="currentColor" stroke-width="1">
+          <path d="M40 240 L40 120 A60 60 0 0 1 160 120 L160 240 Z" />
+          <path d="M56 240 L56 124 A44 44 0 0 1 144 124 L144 240" stroke-width=".6" />
+          <path d="M100 124 m-34 0 a34 34 0 0 1 68 0" stroke-width=".6" />
+          <g stroke-width=".7"><path d="M100 124 L100 92" /><path d="M100 124 L76 100" /><path d="M100 124 L124 100" /><path d="M100 124 L68 116" /><path d="M100 124 L132 116" /></g>
+          <circle cx="100" cy="170" r="16" /><circle cx="100" cy="170" r="9" stroke-width=".6" />
+          <path d="M60 210 H140 M66 218 H134" stroke-width=".6" />
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
