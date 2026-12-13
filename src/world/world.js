@@ -129,7 +129,7 @@ export async function createWorld(canvas) {
     const m = new THREE.Mesh(new THREE.BoxGeometry(wallW, h, d), gilt); m.position.set(wallX, y, d / 2); hall.add(m);
   }
   // floor: polished dark marble
-  const floorTex = (n, srgb) => { const t = texL.load(`/tex/marble_01_${n}.jpg`); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(14, 3); if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
+  const floorTex = (n, srgb) => { const t = texL.load(`tex/marble_01_${n}.jpg`); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(14, 3); if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(wallW, 16), new THREE.MeshStandardMaterial({ map: floorTex('diff', true), normalMap: floorTex('nor'), color: 0x2a3555, roughness: 0.12, metalness: 0.0, envMapIntensity: 0.6 }));
   floor.rotation.x = -Math.PI / 2; floor.position.set(wallX, 0, 7.5); hall.add(floor);
   // ceiling darkness + soft ambient
@@ -139,7 +139,7 @@ export async function createWorld(canvas) {
     const H = e.neck[2] < 0.13 ? 3.7 : 3.3;
     const W = H * e.aspect;
     const x = i * SPACING;
-    const tex = texL.load(`/img/portraits/${e.img}.jpg`); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+    const tex = texL.load(`img/portraits/${e.img}.jpg`); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
     const canvasM = new THREE.Mesh(new THREE.PlaneGeometry(W, H), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.55, envMapIntensity: 0.15 }));
     canvasM.position.set(x, PY, 0.12); hall.add(canvasM);
     // gilt frame

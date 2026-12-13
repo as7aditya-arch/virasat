@@ -5,7 +5,7 @@ let envPromise = null;
 /** Loads the studio HDR once. Returns { equirect, pmrem(renderer) } */
 export function loadStudio() {
   if (!envPromise) {
-    envPromise = new HDRLoader().loadAsync('/hdr/studio.hdr').then(tex => {
+    envPromise = new HDRLoader().loadAsync('hdr/studio.hdr').then(tex => {
       tex.mapping = THREE.EquirectangularReflectionMapping;
       tex.minFilter = THREE.LinearFilter;
       tex.magFilter = THREE.LinearFilter;

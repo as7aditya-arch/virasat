@@ -30,7 +30,7 @@ export async function createSalon(R, dom) {
   }));
   scene.add(back);
   // plinth
-  const marbleT = new THREE.TextureLoader().load('/tex/marble_01_diff.jpg'); marbleT.colorSpace = THREE.SRGBColorSpace;
+  const marbleT = new THREE.TextureLoader().load('tex/marble_01_diff.jpg'); marbleT.colorSpace = THREE.SRGBColorSpace;
   const plinth = new THREE.Group(); scene.add(plinth);
   const top = new THREE.Mesh(new THREE.CylinderGeometry(2.1, 2.1, 0.18, 96), new THREE.MeshStandardMaterial({ map: marbleT, color: 0x141c33, roughness: 0.14, envMapIntensity: 0.35 }));
   top.position.y = -1.3; plinth.add(top);

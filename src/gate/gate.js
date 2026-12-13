@@ -7,7 +7,7 @@ import { loadStudio, metalMaterial } from '../jewels/materials.js';
 const texLoader = new THREE.TextureLoader();
 function pbr(name, repeat = 1, { color = null, normalScale = 1, aniso = 8 } = {}) {
   const load = (suf, srgb) => {
-    const t = texLoader.load(`/tex/${name}_${suf}.jpg`);
+    const t = texLoader.load(`tex/${name}_${suf}.jpg`);
     t.wrapS = t.wrapT = THREE.RepeatWrapping;
     t.repeat.set(repeat, repeat);
     t.anisotropy = aniso;
